@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>First Steps Finland</title>
+  <style>
+    :root{
+      --bg:#f4f7fb;
+      --card:#ffffff;
+      --text:#1c2430;
+      --muted:#607086;
+      --primary:#0b57d0;
+      --primary-dark:#0842a2;
+      --border:#dbe4ef;
+      --shadow:0 10px 30px rgba(17, 40, 74, 0.08);
+      --success:#eaf6ee;
+      --chip:#eef4ff;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      background:linear-gradient(180deg, #eef4fb 0%, #f7f9fc 100%);
+      color:var(--text);
+    }
+
+    .hero{
+      background:linear-gradient(135deg, #0b57d0, #0f7ae5);
+      color:white;
+      padding:40px 20px 30px;
+    }
+
+    .hero-inner{
+      max-width:1100px;
+      margin:0 auto;
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .hero h1{
+      margin:0 0 10px;
+      font-size:clamp(28px, 5vw, 42px);
+      line-height:1.1;
+    }
+
+    .hero p{
+      margin:0;
+      max-width:700px;
+      opacity:.95;
+      line-height:1.6;
+      font-size:16px;
+    }
+
+    .lang-switch{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+
+    .lang-btn{
+      border:1px solid rgba(255,255,255,.35);
+      background:rgba(255,255,255,.14);
+      color:white;
+      padding:10px 14px;
+      border-radius:999px;
+      cursor:pointer;
+      font-weight:700;
+    }
+
+    .lang-btn.active{
+      background:white;
+      color:var(--primary);
+      border-color:white;
+    }
+
+    .app{
+      max-width:1100px;
+      margin:-20px auto 40px;
+      padding:0 20px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:340px 1fr;
+      gap:20px;
+      align-items:start;
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:20px;
+      box-shadow:var(--shadow);
+      padding:22px;
+    }
+
+    .card h2{
+      margin:0 0 12px;
+      font-size:22px;
+    }
+
+    .muted{
+      color:var(--muted);
+      line-height:1.6;
+    }
+
+    .question-group{
+      margin-bottom:18px;
+    }
+
+    .question-group label{
+      display:block;
+      font-weight:700;
+      margin-bottom:8px;
+    }
+
+    select{
+      width:100%;
+      padding:12px 14px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background:#fff;
+      font-size:15px;
+      outline:none;
+    }
+
+    select:focus{
+      border-color:var(--primary);
+    }
+
+    .btn-row{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:18px;
+    }
+
+    button.primary, button.secondary{
+      border:none;
+      border-radius:12px;
+      padding:12px 16px;
+      cursor:pointer;
+      font-weight:700;
+      font-size:15px;
+    }
+
+    button.primary{
+      background:var(--primary);
+      color:white;
+    }
+
+    button.primary:hover{
+      background:var(--primary-dark);
+    }
+
+    button.secondary{
+      background:#eef3fb;
+      color:#234;
+    }
+
+    .tabs{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-bottom:18px;
+    }
+
+    .tab{
+      padding:10px 14px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background:#fff;
+      cursor:pointer;
+      font-weight:700;
+      color:#2b3d53;
+    }
+
+    .tab.active{
+      background:var(--primary);
+      color:white;
+      border-color:var(--primary);
+    }
+
+    .panel{
+      display:none;
+    }
+
+    .panel.active{
+      display:block;
+    }
+
+    .steps{
+      list-style:none;
+      padding:0;
+      margin:14px 0 0;
+      display:grid;
+      gap:12px;
+    }
+
+    .step{
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:16px;
+      background:#fbfdff;
+    }
+
+    .step-top{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:8px;
+    }
+
+    .step-number{
+      width:34px;
+      height:34px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      font-weight:700;
+      background:var(--chip);
+      color:var(--primary);
+      flex:0 0 34px;
+    }
+
+    .step-title{
+      font-weight:700;
+      font-size:17px;
+    }
+
+    .chips{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-top:14px;
+    }
+
+    .chip{
+      background:var(--chip);
+      color:#234;
+      padding:8px 12px;
+      border-radius:999px;
+      font-size:13px;
+      font-weight:700;
+    }
+
+    .info-grid{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:14px;
+      margin-top:14px;
+    }
+
+    .info-card{
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:16px;
+      background:#fff;
+    }
+
+    .info-card h3{
+      margin:0 0 8px;
+      font-size:17px;
+    }
+
+    .info-card p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.55;
+      font-size:14px;
+    }
+
+    .status-box{
+      margin-top:14px;
+      padding:14px 16px;
+      border-radius:14px;
+      background:var(--success);
+      border:1px solid #cfe7d8;
+      color:#1c4a2c;
+      font-weight:700;
+    }
+
+    .project-box{
+      margin-top:16px;
+      border:1px dashed var(--border);
+      border-radius:16px;
+      padding:16px;
+      background:#fbfcff;
+    }
+
+    .project-box strong{
+      display:block;
+      margin-bottom:8px;
+    }
+
+    .footer{
+      text-align:center;
+      color:var(--muted);
+      padding:25px 20px 40px;
+      font-size:14px;
+    }
+
+    [dir="rtl"] .hero-inner,
+    [dir="rtl"] .step-top,
+    [dir="rtl"] .btn-row,
+    [dir="rtl"] .tabs,
+    [dir="rtl"] .chips{
+      direction:rtl;
+    }
+
+    [dir="rtl"] body,
+    [dir="rtl"] .card,
+    [dir="rtl"] .info-card,
+    [dir="rtl"] .project-box{
+      text-align:right;
+    }
+
+    @media (max-width: 900px){
+      .grid{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media (max-width: 640px){
+      .info-grid{
+        grid-template-columns:1fr;
+      }
+      .hero{
+        padding-top:30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1 id="heroTitle">First Steps Finland</h1>
+        <p id="heroSubtitle">A multilingual guide for newcomers in Finland. Get practical next steps for daily life, work and study.</p>
+      </div>
+      <div class="lang-switch">
+        <button class="lang-btn" data-lang="fi">Suomi</button>
+        <button class="lang-btn" data-lang="en">English</button>
+        <button class="lang-btn" data-lang="ar">العربية</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app">
+    <div class="grid">
+      <section class="card">
+        <h2 id="formTitle">Personal guide</h2>
+        <p class="muted" id="formIntro">
+          Choose your situation. The app will suggest the most useful first steps for you.
+        </p>
+
+        <div class="question-group">
+          <label for="goal" id="labelGoal">What do you need help with?</label>
+          <select id="goal"></select>
+        </div>
+
+        <div class="question-group">
+          <label for="languageSkill" id="labelLanguageSkill">Finnish language level</label>
+          <select id="languageSkill"></select>
+        </div>
+
+        <div class="question-group">
+          <label for="city" id="labelCity">Where do you live?</label>
+          <select id="city"></select>
+        </div>
+
+        <div class="btn-row">
+          <button class="primary" id="generateBtn">Show my next steps</button>
+          <button class="secondary" id="resetBtn">Reset</button>
+        </div>
+
+        <div class="status-box" id="statusBox">
+          Ready. Choose your situation and generate your path.
+        </div>
+
+        <div class="project-box">
+          <strong id="projectBoxTitle">Project note</strong>
+          <span id="projectBoxText">
+            This demo is designed as a lightweight portfolio project with multilingual UI and rule-based personalized guidance.
+          </span>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="tabs">
+          <button class="tab active" data-panel="stepsPanel" id="tabSteps">My Steps</button>
+          <button class="tab" data-panel="dailyPanel" id="tabDaily">Daily Life</button>
+          <button class="tab" data-panel="workPanel" id="tabWork">Work in Finland</button>
+          <button class="tab" data-panel="aboutPanel" id="tabAbout">About</button>
+        </div>
+
+        <div class="panel active" id="stepsPanel">
+          <h2 id="stepsTitle">Your next steps</h2>
+          <p class="muted" id="stepsIntro">
+            Your personalized path will appear here.
+          </p>
+          <div class="chips" id="summaryChips"></div>
+          <ul class="steps" id="stepsList"></ul>
+        </div>
+
+        <div class="panel" id="dailyPanel">
+          <h2 id="dailyTitle">Daily life in Finland</h2>
+          <p class="muted" id="dailyIntro">
+            Simple practical information for everyday life.
+          </p>
+          <div class="info-grid" id="dailyGrid"></div>
+        </div>
+
+        <div class="panel" id="workPanel">
+          <h2 id="workTitle">Working in Finland</h2>
+          <p class="muted" id="workIntro">
+            Key points for job search and workplace culture.
+          </p>
+          <div class="info-grid" id="workGrid"></div>
+        </div>
+
+        <div class="panel" id="aboutPanel">
+          <h2 id="aboutTitle">About this project</h2>
+          <p class="muted" id="aboutText">
+            This project demonstrates a socially useful digital service, multilingual design and lightweight personalization without heavy backend development.
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="footer" id="footerText">
+    First Steps Finland – course demo project
+  </div>
+
+  <script>
+    const content = {
+      fi: {
+        dir: "ltr",
+        heroTitle: "First Steps Finland",
+        heroSubtitle: "Monikielinen opas Suomeen muuttaville. Saat käytännön seuraavat askeleet arkeen, työnhakuun ja opiskeluun.",
+        formTitle: "Oma polku",
+        formIntro: "Valitse tilanteesi. Sovellus ehdottaa sinulle hyödyllisimmät ensimmäiset askeleet.",
+        labelGoal: "Mihin tarvitset apua?",
+        labelLanguageSkill: "Suomen kielen taso",
+        labelCity: "Missä asut?",
+        generateBtn: "Näytä seuraavat askeleet",
+        resetBtn: "Tyhjennä",
+        statusReady: "Valmis. Valitse tilanteesi ja muodosta oma polku.",
+        statusGenerated: "Polku luotu. Voit vaihtaa valintoja milloin tahansa.",
+        projectBoxTitle: "Projektihuomio",
+        projectBoxText: "Tämä demo on tehty kevyeksi portfolio-projektiksi, jossa on monikielinen käyttöliittymä ja sääntöpohjainen henkilökohtainen ohjaus.",
+        tabSteps: "Omat askeleet",
+        tabDaily: "Arki",
+        tabWork: "Työelämä",
+        tabAbout: "Tietoa",
+        stepsTitle: "Sinun seuraavat askeleesi",
+        stepsIntro: "Henkilökohtainen etenemispolkusi näkyy tässä.",
+        dailyTitle: "Arki Suomessa",
+        dailyIntro: "Yksinkertaista käytännön tietoa jokapäiväiseen elämään.",
+        workTitle: "Työ Suomessa",
+        workIntro: "Tärkeimmät asiat työnhakuun ja työpaikkakulttuuriin.",
+        aboutTitle: "Tietoa projektista",
+        aboutText: "Tämä projekti näyttää yhteiskunnallisesti hyödyllisen digitaalisen palvelun, monikielisen suunnittelun ja kevyen personoinnin ilman raskasta backend-kehitystä.",
+        footerText: "First Steps Finland – kurssin demoprojekti",
+
+        goals: [
+          { value: "work", label: "Työnhaku" },
+          { value: "study", label: "Opiskelu" },
+          { value: "daily", label: "Arki Suomessa" }
+        ],
+        languageSkills: [
+          { value: "none", label: "En osaa suomea" },
+          { value: "basic", label: "Osaan vähän suomea" },
+          { value: "good", label: "Osaan hyvin suomea" }
+        ],
+        cities: [
+          { value: "helsinki", label: "Helsinki" },
+          { value: "espoo", label: "Espoo" },
+          { value: "vantaa", label: "Vantaa" },
+          { value: "other", label: "Muualla Suomessa" }
+        ],
+
+        chips: {
+          goal: "Tavoite",
+          lang: "Kielitaito",
+          city: "Kaupunki"
+        },
+
+        steps: {
+          work: {
+            none: [
+              ["Aloita englanninkielisistä työpaikoista", "Etsi työpaikkoja, joissa riittää englannin kielen osaaminen, jotta pääset nopeammin alkuun."],
+              ["Tee yksinkertainen CV", "Kirjoita lyhyt ja selkeä CV, jossa kerrot koulutuksestasi, kokemuksestasi ja taidoistasi."],
+              ["Harjoittele työnhakusanastoa", "Opettele suomeksi tärkeimmät sanat kuten työhaastattelu, työkokemus, vuorotyö ja asiakaspalvelu."],
+              ["Valmistaudu työhaastatteluun", "Harjoittele vastaamaan peruskysymyksiin itsestäsi, vahvuuksistasi ja aiemmasta kokemuksestasi."],
+              ["Aloita suomen kurssi", "Vaikka saisit työn englannilla, suomen oppiminen auttaa paljon pidemmällä aikavälillä."]
+            ],
+            basic: [
+              ["Päivitä CV suomeksi ja englanniksi", "Tee kaksi versiota, jotta voit hakea laajemmin erilaisia työpaikkoja."],
+              ["Etsi entry-level työpaikkoja", "Kohdista haku tehtäviin, joissa voi aloittaa vähäisemmällä kokemuksella."],
+              ["Kirjoita lyhyt hakemus", "Pidä hakemus selkeänä ja kerro, miksi olet motivoitunut ja oppimishaluinen."],
+              ["Harjoittele työhaastattelua", "Valmistaudu puhumaan osaamisestasi rauhallisesti ja selkeästi."],
+              ["Jatka suomen kehittämistä", "Perustason suomi on hyvä alku, mutta työnsaanti helpottuu kielitaidon kasvaessa."]
+            ],
+            good: [
+              ["Kohdista työnhaku tarkasti", "Hae tehtäviä, jotka vastaavat koulutustasi, kokemustasi ja kiinnostustasi."],
+              ["Paranna LinkedIn ja CV", "Kirjoita profiili ja CV ammattimaisesti, jotta erotut paremmin."],
+              ["Verkostoidu", "Hyödynnä tapahtumia, oppilaitoksia, LinkedIniä ja kontakteja Suomessa."],
+              ["Harjoittele työhaastatteluja", "Valmistaudu perustelemaan osaamisesi ja kiinnostuksesi selkeästi."],
+              ["Seuraa hakemuksiasi", "Pidä kirjaa siitä, mihin olet hakenut ja milloin kannattaa lähettää jatkoviesti."]
+            ]
+          },
+          study: {
+            none: [
+              ["Etsi englanninkielisiä koulutuksia", "Aloita ohjelmista ja kursseista, joihin voi hakea ilman vahvaa suomen taitoa."],
+              ["Selvitä hakuaikataulut", "Tarkista, milloin haku alkaa ja mitä liitteitä tarvitset."],
+              ["Kerää dokumentit valmiiksi", "Todistukset, henkilöllisyysasiakirjat ja mahdolliset kielitodistukset kannattaa järjestää ajoissa."],
+              ["Aloita suomen opiskelu", "Suomen osaaminen helpottaa arkea ja lisää tulevia mahdollisuuksia."],
+              ["Tutustu opiskelijaelämään", "Selvitä opiskelijapalvelut, kulkeminen, asuminen ja tukimahdollisuudet."]
+            ],
+            basic: [
+              ["Valitse sopiva koulutuspolku", "Vertaa tutkintoja, kursseja ja avoimia opintoja omien tavoitteidesi mukaan."],
+              ["Tarkista pääsyvaatimukset", "Varmista, mitä taitoja, asiakirjoja ja mahdollisia kokeita tarvitaan."],
+              ["Valmistele hakemus", "Kirjoita huolellinen hakemus ja tarkista kaikki liitteet ennen lähetystä."],
+              ["Paranna opiskelusanastoa", "Harjoittele suomeksi yleisiä sanoja kuten opintopiste, hakuaika ja harjoittelu."],
+              ["Suunnittele arki opiskelijana", "Mieti aikataulu, asuminen, liikkuminen ja mahdollinen osa-aikatyö."]
+            ],
+            good: [
+              ["Tutki eri oppilaitokset tarkasti", "Vertaa sisältöjä, sijaintia, opiskelumuotoa ja uramahdollisuuksia."],
+              ["Kirjoita vahva hakemus", "Kerro selkeästi miksi haet, mitä osaat ja mitä haluat oppia."],
+              ["Varmista kaikki deadlinet", "Pidä kiinni hakupäivistä, liitteistä ja mahdollisista pääsykokeista."],
+              ["Rakenna opiskelun ja työn yhdistelmä", "Suunnittele realistisesti, miten yhdistät opinnot, harjoittelun ja mahdollisen työn."],
+              ["Hyödynnä verkostoja", "Kysy neuvoa opiskelijoilta, opettajilta ja uraohjaajilta."]
+            ]
+          },
+          daily: {
+            none: [
+              ["Hoida tärkeimmät perustiedot", "Pidä huolta siitä, että sinulla on tarvittavat henkilötiedot ja osoitetiedot kunnossa."],
+              ["Opettele ajanvarauksen perusidea", "Monet palvelut toimivat Suomessa ajanvarauksella, eivät ilman aikaa."],
+              ["Harjoittele julkisen liikenteen käyttöä", "Bussit, junat ja lähiliikenne helpottavat arkea paljon."],
+              ["Aloita suomen kielen perusteista", "Jo pienikin kielitaito helpottaa kaupassa, terveyspalveluissa ja arjessa."],
+              ["Pyydä apua selkeästi", "Jos et ymmärrä, pyydä rauhallisesti englanniksi tai yksinkertaisella suomella lisäselitystä."]
+            ],
+            basic: [
+              ["Opettele virallisten viestien perussanat", "Ymmärrä tärkeimmät sanat kuten päätös, hakemus, aika ja liite."],
+              ["Harjoittele asiointia", "Käy läpi, miten toimitaan pankissa, terveyspalveluissa ja viranomaispalveluissa."],
+              ["Pidä omat paperit järjestyksessä", "Säilytä tärkeät viestit, sopimukset ja tunnukset samassa paikassa."],
+              ["Seuraa omaa aikatauluasi", "Tarkkuus ja täsmällisyys ovat Suomessa tärkeitä monessa tilanteessa."],
+              ["Jatka suomen harjoittelua", "Pieni päivittäinen harjoittelu auttaa enemmän kuin satunnainen suuri määrä."]
+            ],
+            good: [
+              ["Rakenna vakaa arjen rytmi", "Yhdistä kieli, työ tai opiskelu, liikkuminen ja viralliset asiat toimivaksi kokonaisuudeksi."],
+              ["Syvennä ymmärrystä suomalaisesta asiointikulttuurista", "Selkeys, täsmällisyys ja oma-aloitteisuus näkyvät monessa palvelussa."],
+              ["Opi lukemaan virallisia tekstejä paremmin", "Kun osaat tunnistaa tärkeät kohdat, asiat etenevät helpommin."],
+              ["Harjoittele arjen suomea aktiivisesti", "Käytä kieltä kaupassa, työssä, koulussa ja palveluissa."],
+              ["Luo oma tukiverkosto", "Ystävät, opiskelukaverit, työkaverit ja yhteisöt helpottavat sopeutumista."]
+            ]
+          }
+        },
+
+        dailyCards: [
+          ["Julkinen liikenne", "Suomessa liikkuminen onnistuu usein bussilla, junalla, metrolla tai raitiovaunulla. Reitit kannattaa tarkistaa sovelluksista ennen matkaa."],
+          ["Ajanvaraus", "Moniin palveluihin mennään vasta varatulla ajalla. Tämä koskee usein terveyspalveluja, viranomaisia ja joitakin pankkipalveluja."],
+          ["Täsmällisyys", "Suomessa on tärkeää tulla ajoissa. Myöhästyminen ilman ilmoitusta voi antaa huonon kuvan."],
+          ["Viranomaisviestit", "Jos et ymmärrä kirjettä tai päätöstä, älä jätä sitä sivuun. Selvitä asia nopeasti tai pyydä apua."]
+        ],
+
+        workCards: [
+          ["CV Suomessa", "CV on yleensä selkeä ja suora. Siinä kerrotaan koulutus, kokemus, taidot ja yhteystiedot ilman turhaa tekstiä."],
+          ["Työhaastattelu", "Haastattelussa arvostetaan rehellisyyttä, selkeyttä ja rauhallista tapaa kertoa omasta osaamisesta."],
+          ["Työpaikkakulttuuri", "Työelämässä arvostetaan oma-aloitteisuutta, täsmällisyyttä, luotettavuutta ja yhteistyökykyä."],
+          ["Sähköposti", "Työsähköpostissa kannattaa kirjoittaa lyhyesti, kohteliaasti ja selkeästi. Asia suoraan, ei turhaa kiertelyä."]
+        ]
+      },
+
+      en: {
+        dir: "ltr",
+        heroTitle: "First Steps Finland",
+        heroSubtitle: "A multilingual guide for newcomers in Finland. Get practical next steps for daily life, work and study.",
+        formTitle: "Personal guide",
+        formIntro: "Choose your situation. The app will suggest the most useful first steps for you.",
+        labelGoal: "What do you need help with?",
+        labelLanguageSkill: "Finnish language level",
+        labelCity: "Where do you live?",
+        generateBtn: "Show my next steps",
+        resetBtn: "Reset",
+        statusReady: "Ready. Choose your situation and generate your path.",
+        statusGenerated: "Your path has been created. You can change your selections at any time.",
+        projectBoxTitle: "Project note",
+        projectBoxText: "This demo is designed as a lightweight portfolio project with multilingual UI and rule-based personalized guidance.",
+        tabSteps: "My Steps",
+        tabDaily: "Daily Life",
+        tabWork: "Work in Finland",
+        tabAbout: "About",
+        stepsTitle: "Your next steps",
+        stepsIntro: "Your personalized path will appear here.",
+        dailyTitle: "Daily life in Finland",
+        dailyIntro: "Simple practical information for everyday life.",
+        workTitle: "Working in Finland",
+        workIntro: "Key points for job search and workplace culture.",
+        aboutTitle: "About this project",
+        aboutText: "This project demonstrates a socially useful digital service, multilingual design and lightweight personalization without heavy backend development.",
+        footerText: "First Steps Finland – course demo project",
+
+        goals: [
+          { value: "work", label: "Find work" },
+          { value: "study", label: "Study" },
+          { value: "daily", label: "Daily life" }
+        ],
+        languageSkills: [
+          { value: "none", label: "I do not speak Finnish" },
+          { value: "basic", label: "I speak a little Finnish" },
+          { value: "good", label: "I speak Finnish well" }
+        ],
+        cities: [
+          { value: "helsinki", label: "Helsinki" },
+          { value: "espoo", label: "Espoo" },
+          { value: "vantaa", label: "Vantaa" },
+          { value: "other", label: "Other place in Finland" }
+        ],
+
+        chips: {
+          goal: "Goal",
+          lang: "Language",
+          city: "City"
+        },
+
+        steps: {
+          work: {
+            none: [
+              ["Start with English-friendly jobs", "Look for jobs where English is enough so you can begin faster."],
+              ["Create a simple CV", "Prepare a short and clear CV with your education, experience and skills."],
+              ["Practice job search vocabulary", "Learn basic Finnish words related to work, shifts, interviews and customer service."],
+              ["Prepare for interviews", "Practice answering basic questions about yourself, your strengths and your previous experience."],
+              ["Start a Finnish course", "Even if you get a job in English, learning Finnish will help a lot in the long run."]
+            ],
+            basic: [
+              ["Update your CV in Finnish and English", "Make two versions so you can apply for a wider range of jobs."],
+              ["Search for entry-level jobs", "Target positions where it is possible to start with limited local experience."],
+              ["Write a short job application", "Keep it clear and explain why you are motivated and willing to learn."],
+              ["Practice interviews", "Be ready to describe your skills calmly and clearly."],
+              ["Keep improving your Finnish", "Basic Finnish is a good start, but stronger language skills make job searching easier."]
+            ],
+            good: [
+              ["Target your applications carefully", "Apply for roles that match your education, experience and interests."],
+              ["Improve LinkedIn and CV", "Write your profile and CV professionally so you stand out better."],
+              ["Network actively", "Use events, schools, LinkedIn and contacts in Finland."],
+              ["Practice interviews seriously", "Prepare to explain your skills and motivation clearly."],
+              ["Track your applications", "Keep notes about where you applied and when to follow up."]
+            ]
+          },
+          study: {
+            none: [
+              ["Look for English-taught programs", "Start with programs and courses that do not require strong Finnish skills."],
+              ["Check application timelines", "Find out when applications open and what documents are needed."],
+              ["Prepare your documents early", "Organize certificates, ID documents and any language proof in advance."],
+              ["Start learning Finnish", "Finnish skills make daily life easier and create more opportunities later."],
+              ["Learn about student life", "Understand transport, housing, student services and possible support."]
+            ],
+            basic: [
+              ["Choose the right study path", "Compare degrees, courses and open studies based on your goals."],
+              ["Check entry requirements", "Make sure you understand what skills, documents and possible exams are needed."],
+              ["Prepare your application carefully", "Write and review all attachments before submitting."],
+              ["Improve study vocabulary", "Practice common words such as credits, deadline, internship and application."],
+              ["Plan student daily life", "Think about schedule, housing, transportation and part-time work."]
+            ],
+            good: [
+              ["Compare institutions carefully", "Look at content, location, study format and career opportunities."],
+              ["Write a strong application", "Explain clearly why you are applying, what you already know and what you want to learn."],
+              ["Watch every deadline", "Keep control of dates, attachments and possible entrance exams."],
+              ["Plan how to combine study and work", "Build a realistic routine that supports both learning and income."],
+              ["Use support networks", "Ask advice from students, teachers and career services."]
+            ]
+          },
+          daily: {
+            none: [
+              ["Handle the most important basics first", "Make sure your essential personal details and address information are in order."],
+              ["Learn how appointments work", "Many services in Finland work by appointment, not by walking in."],
+              ["Practice using public transport", "Buses, trains and local transport make daily life much easier."],
+              ["Start with basic Finnish", "Even a little language skill helps in shops, healthcare and everyday situations."],
+              ["Ask for help clearly", "If you do not understand something, ask calmly in English or simple Finnish."]
+            ],
+            basic: [
+              ["Learn key words in official messages", "Understand common words such as decision, application, appointment and attachment."],
+              ["Practice everyday service situations", "Learn how things work in banks, healthcare and official services."],
+              ["Keep your documents organized", "Store important messages, contracts and login details in one place."],
+              ["Manage your schedule carefully", "Accuracy and punctuality matter in Finland."],
+              ["Continue daily Finnish practice", "Small daily practice helps more than rare large study sessions."]
+            ],
+            good: [
+              ["Build a stable daily routine", "Combine language, work or study, transport and official matters into a working routine."],
+              ["Understand Finnish service culture better", "Clarity, punctuality and initiative appear in many services."],
+              ["Read official texts more confidently", "When you recognize the important parts, things move faster."],
+              ["Use Finnish actively in daily life", "Practice in shops, work, school and services."],
+              ["Create your support network", "Friends, classmates, coworkers and communities make integration easier."]
+            ]
+          }
+        },
+
+        dailyCards: [
+          ["Public transport", "In Finland, daily travel often works through buses, trains, metro or trams. It is smart to check routes before leaving."],
+          ["Appointments", "Many services require an appointment first. This is common in healthcare, public services and some banking services."],
+          ["Punctuality", "Being on time matters in Finland. Arriving late without notice can leave a bad impression."],
+          ["Official messages", "If you do not understand a letter or decision, do not ignore it. Find out what it means quickly or ask for help."]
+        ],
+
+        workCards: [
+          ["CV in Finland", "A CV is usually clear and direct. It includes education, experience, skills and contact details without unnecessary text."],
+          ["Job interview", "Employers usually value honesty, clarity and a calm way of explaining your skills."],
+          ["Workplace culture", "Initiative, punctuality, reliability and teamwork are highly valued."],
+          ["Email style", "Work emails should be short, polite and clear. Say the point directly."]
+        ]
+      },
+
+      ar: {
+        dir: "rtl",
+        heroTitle: "First Steps Finland",
+        heroSubtitle: "دليل متعدد اللغات للمقيمين الجدد في فنلندا. احصل على خطوات عملية للحياة اليومية والعمل والدراسة.",
+        formTitle: "مسارك الشخصي",
+        formIntro: "اختر وضعك الحالي، وسيقترح التطبيق أهم الخطوات الأولى المناسبة لك.",
+        labelGoal: "بماذا تحتاج المساعدة؟",
+        labelLanguageSkill: "مستوى اللغة الفنلندية",
+        labelCity: "أين تسكن؟",
+        generateBtn: "اعرض خطواتي التالية",
+        resetBtn: "إعادة تعيين",
+        statusReady: "جاهز. اختر حالتك وأنشئ مسارك.",
+        statusGenerated: "تم إنشاء المسار. يمكنك تغيير اختياراتك في أي وقت.",
+        projectBoxTitle: "ملاحظة عن المشروع",
+        projectBoxText: "هذا النموذج مصمم كمشروع بورتفوليو خفيف بواجهة متعددة اللغات وإرشاد شخصي قائم على قواعد بسيطة.",
+        tabSteps: "خطواتي",
+        tabDaily: "الحياة اليومية",
+        tabWork: "العمل في فنلندا",
+        tabAbout: "حول المشروع",
+        stepsTitle: "خطواتك التالية",
+        stepsIntro: "سيظهر هنا مسارك الشخصي.",
+        dailyTitle: "الحياة اليومية في فنلندا",
+        dailyIntro: "معلومات عملية بسيطة للحياة اليومية.",
+        workTitle: "العمل في فنلندا",
+        workIntro: "أهم النقاط للبحث عن عمل وفهم ثقافة العمل.",
+        aboutTitle: "حول هذا المشروع",
+        aboutText: "يعرض هذا المشروع خدمة رقمية مفيدة للمجتمع مع تصميم متعدد اللغات وتخصيص خفيف بدون تطوير خلفية معقد.",
+        footerText: "First Steps Finland – مشروع عرض للمادة",
+
+        goals: [
+          { value: "work", label: "البحث عن عمل" },
+          { value: "study", label: "الدراسة" },
+          { value: "daily", label: "الحياة اليومية" }
+        ],
+        languageSkills: [
+          { value: "none", label: "لا أتحدث الفنلندية" },
+          { value: "basic", label: "أتحدث قليلاً من الفنلندية" },
+          { value: "good", label: "أتحدث الفنلندية جيداً" }
+        ],
+        cities: [
+          { value: "helsinki", label: "هلسنكي" },
+          { value: "espoo", label: "إسبو" },
+          { value: "vantaa", label: "فانتا" },
+          { value: "other", label: "مكان آخر في فنلندا" }
+        ],
+
+        chips: {
+          goal: "الهدف",
+          lang: "اللغة",
+          city: "المدينة"
+        },
+
+        steps: {
+          work: {
+            none: [
+              ["ابدأ بالوظائف المناسبة للغة الإنجليزية", "ابحث عن وظائف تكفي فيها اللغة الإنجليزية لتبدأ بشكل أسرع."],
+              ["أنشئ سيرة ذاتية بسيطة", "اكتب سيرة ذاتية قصيرة وواضحة تتضمن التعليم والخبرة والمهارات."],
+              ["تعلّم كلمات أساسية تخص العمل", "تعلم كلمات فنلندية مرتبطة بالعمل والمقابلات وخدمة العملاء."],
+              ["استعد لمقابلات العمل", "تدرّب على الإجابة عن الأسئلة الأساسية عن نفسك ونقاط قوتك وخبرتك."],
+              ["ابدأ دورة لغة فنلندية", "حتى لو حصلت على عمل بالإنجليزية، ستساعدك الفنلندية كثيراً لاحقاً."]
+            ],
+            basic: [
+              ["حدّث سيرتك الذاتية بالفنلندية والإنجليزية", "اعمل نسختين لتتمكن من التقديم على وظائف أكثر."],
+              ["ابحث عن وظائف للمبتدئين", "ركّز على الوظائف التي يمكن البدء بها بخبرة محلية قليلة."],
+              ["اكتب طلب توظيف قصير وواضح", "اشرح باختصار لماذا أنت متحمس ومستعد للتعلم."],
+              ["تدرّب على المقابلات", "كن مستعداً لشرح مهاراتك بهدوء ووضوح."],
+              ["استمر في تحسين الفنلندية", "المستوى الأساسي جيد، لكن اللغة الأقوى تسهّل الحصول على عمل."]
+            ],
+            good: [
+              ["وجّه طلباتك بدقة", "قدّم على وظائف تناسب تعليمك وخبرتك واهتماماتك."],
+              ["حسّن لينكدإن والسيرة الذاتية", "اكتب ملفك وسيرتك بطريقة مهنية حتى تبرز أكثر."],
+              ["وسّع شبكة علاقاتك", "استفد من الفعاليات والمدارس ولينكدإن والعلاقات داخل فنلندا."],
+              ["استعد جيداً للمقابلات", "كن جاهزاً لشرح مهاراتك ودوافعك بشكل واضح."],
+              ["تابع طلباتك", "سجّل أين قدمت ومتى يجب إرسال متابعة."]
+            ]
+          },
+          study: {
+            none: [
+              ["ابحث عن برامج باللغة الإنجليزية", "ابدأ بالبرامج والدورات التي لا تتطلب فنلندية قوية."],
+              ["تحقق من مواعيد التقديم", "اعرف متى يبدأ التقديم وما هي الوثائق المطلوبة."],
+              ["جهّز أوراقك مبكراً", "رتب الشهادات والهوية وأي إثبات لغة قبل الوقت."],
+              ["ابدأ بتعلّم الفنلندية", "اللغة تسهّل الحياة اليومية وتفتح فرصاً أكثر لاحقاً."],
+              ["تعرّف على حياة الطالب", "افهم السكن والمواصلات والخدمات الطلابية والدعم الممكن."]
+            ],
+            basic: [
+              ["اختر المسار الدراسي المناسب", "قارن بين البرامج والدورات حسب أهدافك."],
+              ["افهم شروط القبول", "تأكد من الوثائق والمهارات والاختبارات المطلوبة."],
+              ["حضّر الطلب بعناية", "اكتب طلبك وراجع المرفقات جيداً قبل الإرسال."],
+              ["طوّر مفردات الدراسة", "تدرّب على كلمات مثل موعد التقديم والنقاط والتدريب."],
+              ["خطط لحياة الطالب", "فكر في السكن والمواصلات والجدول وربما العمل الجزئي."]
+            ],
+            good: [
+              ["قارن المؤسسات التعليمية بدقة", "انظر إلى المحتوى والمكان ونمط الدراسة وفرص العمل."],
+              ["اكتب طلباً قوياً", "اشرح لماذا تقدم، وماذا تعرف، وماذا تريد أن تتعلم."],
+              ["راقب جميع المواعيد النهائية", "تحكم في التواريخ والمرفقات والاختبارات المحتملة."],
+              ["خطط للجمع بين الدراسة والعمل", "ابنِ روتيناً واقعياً يدعم التعلم والدخل."],
+              ["استفد من الشبكات الداعمة", "اطلب النصيحة من الطلاب والمدرسين وخدمات الإرشاد."]
+            ]
+          },
+          daily: {
+            none: [
+              ["ابدأ بالأساسيات المهمة", "تأكد من أن بياناتك الأساسية وعنوانك منظمين بشكل صحيح."],
+              ["افهم فكرة حجز الموعد", "كثير من الخدمات في فنلندا تعمل بالمواعيد وليس بالدخول المباشر."],
+              ["تدرّب على استخدام المواصلات العامة", "الحافلات والقطارات والنقل المحلي تسهّل الحياة كثيراً."],
+              ["ابدأ بأساسيات الفنلندية", "حتى معرفة بسيطة تساعد في المتاجر والخدمات الصحية والحياة اليومية."],
+              ["اطلب المساعدة بوضوح", "إذا لم تفهم شيئاً، اطلب التوضيح بهدوء بالإنجليزية أو بفنلندية بسيطة."]
+            ],
+            basic: [
+              ["تعلّم الكلمات الأساسية في الرسائل الرسمية", "افهم كلمات مثل قرار وطلب وموعد ومرفق."],
+              ["تدرّب على مواقف الحياة اليومية", "تعلّم كيف تسير الأمور في البنك والرعاية الصحية والخدمات الرسمية."],
+              ["نظّم وثائقك", "احفظ الرسائل والعقود وبيانات الدخول في مكان واحد."],
+              ["أدر وقتك جيداً", "الدقة والالتزام بالمواعيد مهمان في فنلندا."],
+              ["استمر في التدريب اليومي على الفنلندية", "التدريب القليل اليومي أفضل من الدراسة النادرة المكثفة."]
+            ],
+            good: [
+              ["ابنِ روتيناً يومياً مستقراً", "اجمع بين اللغة والعمل أو الدراسة والمواصلات والمعاملات الرسمية بشكل منظم."],
+              ["افهم ثقافة الخدمات في فنلندا بشكل أعمق", "الوضوح والالتزام بالمواعيد والمبادرة تظهر في كثير من الخدمات."],
+              ["حسّن قراءة النصوص الرسمية", "عندما تعرف الأجزاء المهمة، تصبح الأمور أسهل."],
+              ["استخدم الفنلندية يومياً", "مارس اللغة في المتاجر والعمل والمدرسة والخدمات."],
+              ["أنشئ شبكة دعم", "الأصدقاء والزملاء والمجتمعات يساعدون كثيراً في الاندماج."]
+            ]
+          }
+        },
+
+        dailyCards: [
+          ["المواصلات العامة", "في فنلندا يمكن التنقل غالباً بالحافلات والقطارات والمترو والترام. من الأفضل التحقق من الطريق قبل الخروج."],
+          ["حجز المواعيد", "الكثير من الخدمات يحتاج إلى موعد مسبق. هذا شائع في الصحة والخدمات الرسمية وبعض البنوك."],
+          ["الالتزام بالوقت", "الوصول في الوقت مهم في فنلندا. التأخير بدون إبلاغ قد يعطي انطباعاً سيئاً."],
+          ["الرسائل الرسمية", "إذا لم تفهم رسالة أو قراراً، لا تتجاهله. حاول فهمه بسرعة أو اطلب المساعدة."]
+        ],
+
+        workCards: [
+          ["السيرة الذاتية في فنلندا", "السيرة الذاتية تكون عادة واضحة ومباشرة. تشمل التعليم والخبرة والمهارات وبيانات التواصل بدون كلام زائد."],
+          ["مقابلة العمل", "غالباً ما يقدّر أصحاب العمل الصراحة والوضوح والهدوء عند شرح المهارات."],
+          ["ثقافة العمل", "المبادرة والالتزام بالمواعيد والاعتمادية والعمل الجماعي أمور مهمة جداً."],
+          ["أسلوب البريد الإلكتروني", "في رسائل العمل اكتب بشكل قصير ومهذب وواضح. ادخل في الموضوع مباشرة."]
+        ]
+      }
+    };
+
+    let currentLang = localStorage.getItem("fsf_lang") || "fi";
+
+    const goalSelect = document.getElementById("goal");
+    const languageSkillSelect = document.getElementById("languageSkill");
+    const citySelect = document.getElementById("city");
+    const stepsList = document.getElementById("stepsList");
+    const statusBox = document.getElementById("statusBox");
+    const summaryChips = document.getElementById("summaryChips");
+    const dailyGrid = document.getElementById("dailyGrid");
+    const workGrid = document.getElementById("workGrid");
+
+    const textIds = [
+      "heroTitle","heroSubtitle","formTitle","formIntro","labelGoal","labelLanguageSkill","labelCity",
+      "generateBtn","resetBtn","projectBoxTitle","projectBoxText","tabSteps","tabDaily","tabWork","tabAbout",
+      "stepsTitle","stepsIntro","dailyTitle","dailyIntro","workTitle","workIntro","aboutTitle","aboutText","footerText"
+    ];
+
+    function populateSelect(selectEl, items){
+      selectEl.innerHTML = "";
+      items.forEach(item => {
+        const option = document.createElement("option");
+        option.value = item.value;
+        option.textContent = item.label;
+        selectEl.appendChild(option);
+      });
+    }
+
+    function createInfoCards(container, items){
+      container.innerHTML = "";
+      items.forEach(([title, text]) => {
+        const card = document.createElement("div");
+        card.className = "info-card";
+        card.innerHTML = `<h3>${title}</h3><p>${text}</p>`;
+        container.appendChild(card);
+      });
+    }
+
+    function setLanguage(lang){
+      currentLang = lang;
+      localStorage.setItem("fsf_lang", lang);
+      const t = content[lang];
+
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+
+      textIds.forEach(id => {
+        document.getElementById(id).textContent = t[id];
+      });
+
+      populateSelect(goalSelect, t.goals);
+      populateSelect(languageSkillSelect, t.languageSkills);
+      populateSelect(citySelect, t.cities);
+
+      statusBox.textContent = t.statusReady;
+
+      createInfoCards(dailyGrid, t.dailyCards);
+      createInfoCards(workGrid, t.workCards);
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+
+      renderDefaultSteps();
+    }
+
+    function getSelectedLabels(){
+      const t = content[currentLang];
+      const goalLabel = t.goals.find(x => x.value === goalSelect.value)?.label || "";
+      const langLabel = t.languageSkills.find(x => x.value === languageSkillSelect.value)?.label || "";
+      const cityLabel = t.cities.find(x => x.value === citySelect.value)?.label || "";
+      return { goalLabel, langLabel, cityLabel };
+    }
+
+    function renderDefaultSteps(){
+      stepsList.innerHTML = "";
+      summaryChips.innerHTML = "";
+
+      const p = document.createElement("li");
+      p.className = "step";
+      p.innerHTML = `
+        <div class="step-top">
+          <div class="step-number">1</div>
+          <div class="step-title">${currentLang === "fi" ? "Valitse tietosi vasemmalta" : currentLang === "en" ? "Choose your situation on the left" : "اختر وضعك من الجهة اليسرى"}</div>
+        </div>
+        <div class="muted">${currentLang === "fi" ? "Kun painat nappia, sovellus rakentaa sinulle henkilökohtaisen etenemispolun." : currentLang === "en" ? "When you click the button, the app will create a personalized path for you." : "عند الضغط على الزر، سيقوم التطبيق بإنشاء مسار شخصي لك."}</div>
+      `;
+      stepsList.appendChild(p);
+    }
+
+    function generateSteps(){
+      const t = content[currentLang];
+      const goal = goalSelect.value;
+      const langSkill = languageSkillSelect.value;
+      const city = citySelect.value;
+
+      const selectedSteps = t.steps[goal][langSkill];
+      stepsList.innerHTML = "";
+      summaryChips.innerHTML = "";
+
+      const labels = getSelectedLabels();
+      const chipsData = [
+        `${t.chips.goal}: ${labels.goalLabel}`,
+        `${t.chips.lang}: ${labels.langLabel}`,
+        `${t.chips.city}: ${labels.cityLabel}`
+      ];
+
+      chipsData.forEach(text => {
+        const chip = document.createElement("div");
+        chip.className = "chip";
+        chip.textContent = text;
+        summaryChips.appendChild(chip);
+      });
+
+      selectedSteps.forEach((item, index) => {
+        const li = document.createElement("li");
+        li.className = "step";
+        li.innerHTML = `
+          <div class="step-top">
+            <div class="step-number">${index + 1}</div>
+            <div class="step-title">${item[0]}</div>
+          </div>
+          <div class="muted">${item[1]}</div>
+        `;
+        stepsList.appendChild(li);
+      });
+
+      const cityNote = document.createElement("li");
+      cityNote.className = "step";
+      cityNote.innerHTML = `
+        <div class="step-top">
+          <div class="step-number">+</div>
+          <div class="step-title">${currentLang === "fi" ? "Paikallinen huomio" : currentLang === "en" ? "Local note" : "ملاحظة محلية"}</div>
+        </div>
+        <div class="muted">${
+          city === "helsinki"
+            ? (currentLang === "fi" ? "Helsingissä palveluja ja koulutusvaihtoehtoja on paljon, mutta kilpailu voi olla kovempaa." :
+               currentLang === "en" ? "In Helsinki, there are many services and study options, but competition can be stronger." :
+               "في هلسنكي توجد خدمات وخيارات دراسة كثيرة، لكن المنافسة قد تكون أقوى.")
+            : city === "espoo"
+            ? (currentLang === "fi" ? "Espoossa kannattaa hyödyntää sekä Espoon että pääkaupunkiseudun mahdollisuuksia." :
+               currentLang === "en" ? "In Espoo, it is smart to use both Espoo and wider capital region opportunities." :
+               "في إسبو من الذكي الاستفادة من فرص إسبو ومنطقة العاصمة كلها.")
+            : city === "vantaa"
+            ? (currentLang === "fi" ? "Vantaalla liikenneyhteydet auttavat hakemaan töitä ja palveluja laajalta alueelta." :
+               currentLang === "en" ? "In Vantaa, transport connections can help you reach jobs and services across a wider area." :
+               "في فانتا تساعدك المواصلات الجيدة في الوصول إلى الوظائف والخدمات في مناطق أوسع.")
+            : (currentLang === "fi" ? "Jos asut muualla Suomessa, tarkista oman alueesi palvelut ja paikalliset mahdollisuudet." :
+               currentLang === "en" ? "If you live elsewhere in Finland, check the services and local opportunities in your own area." :
+               "إذا كنت تسكن في مكان آخر في فنلندا، فافحص الخدمات والفرص المحلية في منطقتك.")
+        }</div>
+      `;
+      stepsList.appendChild(cityNote);
+
+      statusBox.textContent = t.statusGenerated;
+      switchPanel("stepsPanel");
+    }
+
+    function resetForm(){
+      setLanguage(currentLang);
+    }
+
+    function switchPanel(panelId){
+      document.querySelectorAll(".panel").forEach(panel => {
+        panel.classList.toggle("active", panel.id === panelId);
+      });
+      document.querySelectorAll(".tab").forEach(tab => {
+        tab.classList.toggle("active", tab.dataset.panel === panelId);
+      });
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+    });
+
+    document.getElementById("generateBtn").addEventListener("click", generateSteps);
+    document.getElementById("resetBtn").addEventListener("click", resetForm);
+
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.addEventListener("click", () => switchPanel(tab.dataset.panel));
+    });
+
+    setLanguage(currentLang);
+  </script>
+</body>
+</html>
